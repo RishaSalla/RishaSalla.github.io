@@ -1,26 +1,45 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // 1. إخفاء شاشة التحميل بسرعة (0.9 ثانية) لدخول فوري للجلسة
+    // 1. إخفاء شاشة التحميل بسرعة (0.85 ثانية)
     const loader = document.getElementById('loader');
     if (loader) {
         setTimeout(() => {
             loader.style.opacity = '0';
             setTimeout(() => {
                 loader.style.display = 'none';
-            }, 400);
-        }, 900);
+            }, 350);
+        }, 850);
     }
 
-    // 2. تحديث عداد الألعاب الجاهزة تلقائياً بناءً على البطاقات المفتوحة في الصفحة
-    const availableCountEl = document.getElementById('availableGamesCount');
-    const playableCards = document.querySelectorAll('.game-card.playable, .arcade-card.playable');
-    if (availableCountEl) {
-        availableCountEl.textContent = playableCards.length;
-    }
-
-    // 3. مبدّل مسرح التحديات في منصة الإطلاق (Launchpad Switcher)
-    const switchPills = document.querySelectorAll('.switch-pill');
+    // 2. تحديث عداد الألعاب الجاهزة تلقائياً (ألعاب المسرح العلوي + البطاقات المفتوحة)
     const stageItems = document.querySelectorAll('.stage-item');
+    const playableTiles = document.querySelectorAll('.tile-card.playable');
+    const availableCountEl = document.getElementById('availableGamesCount');
+
+    if (availableCountEl) {
+        availableCountEl.textContent = stageItems.length + playableTiles.length;
+    }
+
+    // 3. الفلترة الفورية لبطاقات المصفوفة داخل الشاشة الواحدة
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const allTiles = document.querySelectorAll('.tile-card');
+
+    window.filterGames = function(category) {
+        filterTabs.forEach(tab => {
+            tab.classList.toggle('active', tab.dataset.filter === category);
+        });
+
+        allTiles.forEach(tile => {
+            if (category === 'all' || tile.dataset.category === category) {
+                tile.classList.remove('hidden-by-filter');
+            } else {
+                tile.classList.add('hidden-by-filter');
+            }
+        });
+    };
+
+    // 4. مبدّل مسرح الإطلاق في الجناح الأيمن (آي زي كفيز / المافيا)
+    const switchPills = document.querySelectorAll('.switch-pill');
     let currentStage = 0;
     let stageTimer;
 
@@ -57,69 +76,101 @@ document.addEventListener('DOMContentLoaded', () => {
         startStageTimer();
     }
 
-    // 4. إضاءة تتبع حركة المؤشر على بطاقات الألعاب المتاحة
-    playableCards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
+    // 5. إضاءة تتبع حركة المؤشر على بطاقات المصفوفة المتاحة
+    playableTiles.forEach(tile => {
+        tile.addEventListener('mousemove', (e) => {
+            const rect = tile.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
+            tile.style.setProperty('--mouse-x', `${x}px`);
+            tile.style.setProperty('--mouse-y', `${y}px`);
         });
     });
 
-    // 5. الروليت الذكي لاختيار لعبة عشوائية للجلسة
+    // 6. الروليت الذكي الشامل (يشمل ألعاب المسرح العلوي + ألعاب المصفوفة المفتوحة)
     let isRouletteRunning = false;
 
     window.pickRandomGame = function() {
-        if (isRouletteRunning || playableCards.length === 0) return;
+        const featuredStageBox = document.querySelector('.featured-stage');
+        const pool = [
+            ...Array.from(stageItems).map((item, idx) => ({
+                type: 'stage',
+                index: idx,
+                name: item.getAttribute('data-game-name') || 'تحدي مميز',
+                el: featuredStageBox
+            })),
+            ...Array.from(playableTiles).map(tile => ({
+                type: 'tile',
+                name: tile.getAttribute('data-game-name') || 'تحدي ريشه',
+                el: tile
+            }))
+        ];
+
+        if (isRouletteRunning || pool.length === 0) return;
         isRouletteRunning = true;
+
+        // إعادة الفلتر إلى "الكل" لضمان ظهور البطاقة المختارة
+        window.filterGames('all');
 
         const btn = document.getElementById('rouletteBtn');
         const statusText = document.getElementById('rouletteStatus');
         if (btn) btn.disabled = true;
         if (statusText) statusText.textContent = 'جاري اختيار التحدي المناسب...';
 
-        playableCards.forEach(c => c.classList.remove('roulette-highlight'));
+        const clearHighlights = () => {
+            if (featuredStageBox) featuredStageBox.classList.remove('roulette-highlight');
+            playableTiles.forEach(t => t.classList.remove('roulette-highlight'));
+        };
+
+        clearHighlights();
 
         const totalSteps = 16;
-        const winningIndex = Math.floor(Math.random() * playableCards.length);
+        const winningIndex = Math.floor(Math.random() * pool.length);
         let step = 0;
         let currentIndex = 0;
 
         function runStep() {
-            playableCards.forEach(c => c.classList.remove('roulette-highlight'));
+            clearHighlights();
 
             if (step === totalSteps) {
-                const chosenCard = playableCards[winningIndex];
-                chosenCard.classList.add('roulette-highlight');
-
-                const gameName = chosenCard.getAttribute('data-game-name') || 'تحدي ريشه';
-                if (statusText) {
-                    statusText.textContent = `الاختيار لكم: ${gameName}!`;
+                const winner = pool[winningIndex];
+                if (winner.type === 'stage') {
+                    window.switchFeatured(winner.index);
                 }
-
-                chosenCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                if (winner.el) {
+                    winner.el.classList.add('roulette-highlight');
+                    winner.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                if (statusText) {
+                    statusText.textContent = `الاختيار لكم: ${winner.name}!`;
+                }
 
                 setTimeout(() => {
                     isRouletteRunning = false;
                     if (btn) btn.disabled = false;
-                }, 800);
+                }, 750);
                 return;
             }
 
-            playableCards[currentIndex].classList.add('roulette-highlight');
-            currentIndex = (currentIndex + 1) % playableCards.length;
+            const current = pool[currentIndex];
+            if (current.type === 'stage') {
+                window.switchFeatured(current.index);
+            }
+            if (current.el) {
+                current.el.classList.add('roulette-highlight');
+            }
+
+            currentIndex = (currentIndex + 1) % pool.length;
             step++;
 
-            const delay = step > 11 ? 180 + (step - 11) * 45 : 95;
+            const delay = step > 11 ? 175 + (step - 11) * 40 : 90;
             setTimeout(runStep, delay);
         }
 
         runStep();
     };
 
-    // 6. إرسال اقتراح لعبة جديدة مباشرة إلى contact@risha.sa
+    // 7. إرسال اقتراح لعبة جديدة مباشرة إلى contact@risha.sa
     window.sendGameIdea = function() {
         const titleInput = document.getElementById('ideaTitle');
         const detailsInput = document.getElementById('ideaDetails');
@@ -144,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.closeModal();
     };
 
-    // 7. إدارة النوافذ المنبثقة (Modals)
+    // 8. إدارة النوافذ المنبثقة (Modals)
     window.openModal = function(id) {
         const modal = document.getElementById('modal-' + id);
         if (modal) {
