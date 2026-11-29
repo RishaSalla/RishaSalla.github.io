@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>ألعاب ريشه | Risha Games</title>
+    <title>ألعاب ريشة | Risha Games</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <link rel="icon" type="image/png" href="assets/LOGO.RISHA.png">
@@ -54,21 +54,23 @@
         <header class="cockpit-header">
             <div class="brand-cluster">
                 <a href="https://risha.games" class="logo-area">
-                    <img src="assets/LOGO.RISHA.png" alt="شعار ريشه" class="site-logo">
-                    <div class="logo-text">ريشه <span>للألعاب</span></div>
+                    <span class="logo-badge-box">
+                        <img src="assets/LOGO.RISHA.png" alt="شعار ريشة" class="site-logo">
+                    </span>
+                    <div class="logo-text">ريشة <span>للألعاب</span></div>
                 </a>
                 <div class="live-status-pill" title="عدد الألعاب الجاهزة للعب المباشر">
                     <span class="pulse-dot"></span>
                     <span id="availableGamesCount">6</span>
-                    <span>الألعاب الجاهزة</span>
+                    <span>• الألعاب الجاهزة</span>
                 </div>
             </div>
 
-            <!-- أزرار الفلترة الفورية للمصفوفة -->
+            <!-- أزرار الفلترة الفورية -->
             <div class="filter-tabs" role="tablist">
-                <button type="button" class="filter-tab active" data-filter="all" onclick="filterGames('all')">الكل (13)</button>
+                <button type="button" class="filter-tab active" data-filter="all" onclick="filterGames('all')">الكل</button>
                 <button type="button" class="filter-tab" data-filter="party" onclick="filterGames('party')">التجمعات</button>
-                <button type="button" class="filter-tab" data-filter="arcade" onclick="filterGames('arcade')">الآركيد وقريباً</button>
+                <button type="button" class="filter-tab" data-filter="arcade" onclick="filterGames('arcade')">الآركيد</button>
             </div>
             
             <nav class="top-nav">
@@ -81,21 +83,44 @@
         <!-- ================= 2. قلب المنصة المقسّم هندسياً ================= -->
         <main class="cockpit-workspace">
 
-            <!-- الجناح الأيمن: مسرح الإطلاق + بكج التجمعات + الروليت -->
+            <!-- الجناح الأيمن: العرض الدوار + اقتراح الألعاب + الروليت -->
             <aside class="command-wing">
                 
-                <!-- بطاقة العرض المباشر (آي زي كفيز / المافيا بدون تكرار في الشبكة) -->
-                <div class="featured-stage">
+                <!-- بطاقة العرض الدوار (بكج التجمعات + آي زي كفيز + المافيا) -->
+                <div class="featured-stage" id="featuredStage">
                     <div class="stage-top-bar">
-                        <span class="stage-badge">تحدي الجلسة</span>
+                        <span class="stage-badge">مختارات ريشة</span>
                         <div class="stage-switcher">
-                            <button type="button" class="switch-pill active" data-target="0" onclick="switchFeatured(0)">آي زي كفيز</button>
-                            <button type="button" class="switch-pill" data-target="1" onclick="switchFeatured(1)">المافيا</button>
+                            <button type="button" class="switch-pill active" data-target="0" onclick="switchFeatured(0)">البكج</button>
+                            <button type="button" class="switch-pill" data-target="1" onclick="switchFeatured(1)">آي زي كفيز</button>
+                            <button type="button" class="switch-pill" data-target="2" onclick="switchFeatured(2)">المافيا</button>
                         </div>
                     </div>
 
+                    <!-- شريحة 0: بكج التجمعات -->
+                    <div class="stage-item active" data-stage="0">
+                        <div class="stage-head-row">
+                            <div class="stage-art bundle-art">
+                                <svg viewBox="0 0 120 120" class="art-svg">
+                                    <rect x="24" y="34" width="72" height="58" rx="10" fill="none" stroke="currentColor" stroke-width="4"/>
+                                    <path d="M42 34 V26 C42 20 78 20 78 26 V34" fill="none" stroke="currentColor" stroke-width="4"/>
+                                    <circle cx="60" cy="63" r="10" fill="none" stroke="#d73f09" stroke-width="4"/>
+                                </svg>
+                            </div>
+                            <div class="stage-title-block">
+                                <h1>بكج التجمعات</h1>
+                                <span class="stage-meta-tag">🔥 الأكثر طلباً • 3 ألعاب في باقة</span>
+                            </div>
+                        </div>
+                        <p>باقة متكاملة تجمع لعبة الحروف، المحتال، والمشنقة في كود واحد جاهز لتحديات الجمعة والعائلة.</p>
+                        <a href="https://risha.sa/product.html?slug=n-73723145&id=150" target="_blank" rel="noopener" class="primary-launch-btn">
+                            <span>احصل على البكج الآن</span>
+                            <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                        </a>
+                    </div>
+
                     <!-- شريحة 1: آي زي كفيز -->
-                    <div class="stage-item active" data-stage="0" data-game-name="آي زي كفيز">
+                    <div class="stage-item" data-stage="1">
                         <div class="stage-head-row">
                             <div class="stage-art">
                                 <svg viewBox="0 0 120 120" class="art-svg hex-art">
@@ -118,12 +143,11 @@
                         </a>
                     </div>
 
-                    <!-- شريحة 2: المافيا (بأيقونة قناع الغموض الهندسي) -->
-                    <div class="stage-item" data-stage="1" data-game-name="المافيا">
+                    <!-- شريحة 2: المافيا -->
+                    <div class="stage-item" data-stage="2">
                         <div class="stage-head-row">
                             <div class="stage-art">
                                 <svg viewBox="0 0 120 120" class="art-svg mask-art">
-                                    <!-- قناع غموض هندسي -->
                                     <path d="M18 46 C34 34, 86 34, 102 46 L94 74 C80 86, 68 82, 60 72 C52 82, 40 86, 26 74 Z"/>
                                     <polygon points="33,54 51,51 48,63 35,62" class="mask-eye"/>
                                     <polygon points="87,54 69,51 72,63 85,62" class="mask-eye"/>
@@ -143,20 +167,17 @@
                     </div>
                 </div>
 
-                <!-- بطاقة بكج التجمعات -->
-                <div class="vip-bundle-card">
-                    <div class="vip-top">
-                        <div>
-                            <span class="vip-tag">الأكثر طلباً للجمعات</span>
-                            <h2>بكج التجمعات</h2>
-                        </div>
-                        <span class="vip-count">3 ألعاب</span>
+                <!-- بطاقة اقتراح الألعاب (مختبر ريشة) -->
+                <div class="idea-wing-card">
+                    <div class="idea-wing-head">
+                        <span class="idea-wing-tag">مختبر ألعاب ريشة</span>
+                        <h2>عندكم فكرة لعبة ودكم نطبقها؟</h2>
                     </div>
-                    <p>يجمع الحروف، المحتال، والمشنقة في باقة واحدة جاهزة للتحدي.</p>
-                    <a href="https://risha.sa/product.html?slug=n-73723145&id=150" target="_blank" rel="noopener" class="vip-btn">
-                        <span>احصل على البكج</span>
-                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
-                    </a>
+                    <p>شاركنا فكرتك أو قانون لعبتكم الخاصة؛ وإذا اعتمدناها نبرمجها ونرسلها لكم مجاناً.</p>
+                    <button type="button" onclick="openModal('suggest')" class="idea-wing-btn">
+                        <span>أرسل فكرتك الآن</span>
+                        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    </button>
                 </div>
 
                 <!-- بطاقة الروليت الذكي -->
@@ -173,304 +194,383 @@
 
             </aside>
 
-            <!-- الجناح الأيسر: المصفوفة الهندسية المدمجة لـ 13 لعبة -->
+            <!-- الجناح الأيسر: المربع البنفسجي مقسّم إلى (ألعاب التجمعات 5×2) و (ألعاب الآركيد 3×2) -->
             <section class="matrix-wing" id="gamesMatrix">
-                <div class="matrix-grid">
 
-                    <!-- 1. لعبة الحروف (متاحة) -->
-                    <a href="https://risha.sa/apps/HROF-GAME/" class="tile-card playable" data-category="party" data-game-name="لعبة الحروف">
-                        <div class="tile-head">
-                            <span class="tile-badge live">متاحة</span>
-                            <span class="tile-players">2-10</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <rect x="12" y="12" width="76" height="76" rx="10" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.25"/>
-                                <text x="35" y="45" fill="currentColor" font-size="22" font-family="Cairo" transform="rotate(-12 35 45)">أ</text>
-                                <text x="66" y="42" fill="currentColor" font-size="18" font-family="Cairo" transform="rotate(15 66 42)" opacity="0.75">ب</text>
-                                <text x="50" y="68" fill="#d73f09" font-size="26" font-family="Cairo" font-weight="bold">ج</text>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>لعبة الحروف</h3>
-                            <span>فريقين • سرعة بديهة</span>
-                        </div>
-                    </a>
-
-                    <!-- 2. المشنقة (متاحة) -->
-                    <a href="https://risha.sa/apps/mishnaqa/" class="tile-card playable" data-category="party" data-game-name="المشنقة">
-                        <div class="tile-head">
-                            <span class="tile-badge live">متاحة</span>
-                            <span class="tile-players">1-6</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(14, 14) scale(0.72)">
-                                    <path d="M20 90 H80 M50 90 V20 M50 20 H70 V35" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                                    <circle cx="70" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4.5"/>
-                                    <path d="M70 53 V75 M60 60 L70 55 L80 60 M65 85 L70 75 L75 85" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>المشنقة</h3>
-                            <span>تحدي كلمات وذكاء لغوي</span>
-                        </div>
-                    </a>
-
-                    <!-- 3. المحتال (متاحة) -->
-                    <a href="https://risha.sa/apps/imposter/" class="tile-card playable" data-category="party" data-game-name="المحتال">
-                        <div class="tile-head">
-                            <span class="tile-badge live">متاحة</span>
-                            <span class="tile-players">3-12</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(14, 18) scale(0.72)">
-                                    <path d="M20 45 H80 L70 25 H30 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
-                                    <path d="M10 45 H90" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                                    <circle cx="35" cy="70" r="12" fill="none" stroke="currentColor" stroke-width="4.5"/>
-                                    <circle cx="65" cy="70" r="12" fill="none" stroke="currentColor" stroke-width="4.5"/>
-                                    <path d="M47 70 H53" fill="none" stroke="currentColor" stroke-width="4.5"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>المحتال</h3>
-                            <span>جوال واحد • كشف الدخيل</span>
-                        </div>
-                    </a>
-
-                    <!-- 4. كلمتاك (متاحة) -->
-                    <a href="https://risha.sa/apps/KalimaTac_N/" class="tile-card playable" data-category="party" data-game-name="كلمتاك">
-                        <div class="tile-head">
-                            <span class="tile-badge live">متاحة</span>
-                            <span class="tile-players">2-4</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(14, 14) scale(0.72)">
-                                    <line x1="35" y1="10" x2="35" y2="90" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                                    <line x1="65" y1="10" x2="65" y2="90" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                                    <line x1="10" y1="35" x2="90" y2="35" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                                    <line x1="10" y1="65" x2="90" y2="65" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                                    <text x="22" y="58" fill="#d73f09" font-size="22" font-family="Cairo" text-anchor="middle" font-weight="bold">ك</text>
-                                    <text x="50" y="58" fill="currentColor" font-size="22" font-family="Cairo" text-anchor="middle">ل</text>
-                                    <text x="78" y="58" fill="currentColor" font-size="22" font-family="Cairo" text-anchor="middle">م</text>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>كلمتاك</h3>
-                            <span>تكتيك وربط الكلمات</span>
-                        </div>
-                    </a>
-
-                    <!-- 5. سوالف (مقفلة - تجمعات) -->
-                    <div class="tile-card locked" data-category="party">
-                        <div class="tile-head">
-                            <span class="tile-badge soon">قريباً</span>
-                            <span class="tile-lock-icon">🔒</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
-                                    <path d="M20 50 A30 30 0 0 1 80 50 A30 30 0 0 1 50 80 L20 80 Z" stroke="currentColor" stroke-width="4.5" fill="none"/>
-                                    <circle cx="35" cy="50" r="3.5" fill="currentColor"/>
-                                    <circle cx="50" cy="50" r="3.5" fill="currentColor"/>
-                                    <circle cx="65" cy="50" r="3.5" fill="currentColor"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>سوالف</h3>
-                            <span>جلسات ونقاشات</span>
-                        </div>
+                <!-- القسم الفرعي الأول: ألعاب التجمعات (صفّان 5 × 2 = 10 بطاقات) -->
+                <div class="matrix-group" data-group="party">
+                    <div class="group-mini-header">
+                        <span class="group-title">ألعاب التجمعات</span>
+                        <span class="group-line"></span>
                     </div>
 
-                    <!-- 6. حسبتاك (مقفلة - تجمعات) -->
-                    <div class="tile-card locked" data-category="party">
-                        <div class="tile-head">
-                            <span class="tile-badge soon">قريباً</span>
-                            <span class="tile-lock-icon">🔒</span>
+                    <div class="grid-party-5x2">
+                        <!-- 1. بكج التجمعات -->
+                        <a href="https://risha.sa/product.html?slug=n-73723145&id=150" target="_blank" rel="noopener" class="tile-card bundle-tile" data-game-name="بكج التجمعات">
+                            <div class="tile-head">
+                                <span class="tile-badge bundle">باقة</span>
+                                <span class="tile-players">3 ألعاب</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <rect x="20" y="30" width="60" height="48" rx="8" fill="none" stroke="currentColor" stroke-width="4"/>
+                                    <path d="M36 30 V23 C36 18 64 18 64 23 V30" fill="none" stroke="currentColor" stroke-width="4"/>
+                                    <circle cx="50" cy="54" r="8" fill="none" stroke="#d73f09" stroke-width="4"/>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>بكج التجمعات</h3>
+                                <span>حروف + محتال + مشنقة</span>
+                            </div>
+                        </a>
+
+                        <!-- 2. آي زي كفيز -->
+                        <a href="https://risha.sa/apps/az-quiz-game/" class="tile-card playable" data-game-name="آي زي كفيز">
+                            <div class="tile-head">
+                                <span class="tile-badge live">متاحة</span>
+                                <span class="tile-players">2-12</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
+                                        <polygon points="50,15 65,25 65,45 50,55 35,45 35,25" fill="none" stroke="currentColor" stroke-width="4"/>
+                                        <polygon points="32,48 47,58 47,78 32,88 17,78 17,58" fill="none" stroke="currentColor" stroke-width="4"/>
+                                        <polygon points="68,48 83,58 83,78 68,88 53,78 53,58" fill="none" stroke="currentColor" stroke-width="4"/>
+                                        <text x="50" y="42" fill="currentColor" font-size="16" font-family="Arial" text-anchor="middle" font-weight="bold">A</text>
+                                        <text x="32" y="75" fill="currentColor" font-size="16" font-family="Arial" text-anchor="middle" font-weight="bold">Z</text>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>آي زي كفيز</h3>
+                                <span>مسابقة الخلية السداسية</span>
+                            </div>
+                        </a>
+
+                        <!-- 3. المافيا (أيقونة القناع) -->
+                        <a href="https://risha.sa/apps/Mafia-Game/" class="tile-card playable" data-game-name="المافيا">
+                            <div class="tile-head">
+                                <span class="tile-badge live">متاحة</span>
+                                <span class="tile-players">5-15</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 120 120">
+                                    <path d="M18 46 C34 34, 86 34, 102 46 L94 74 C80 86, 68 82, 60 72 C52 82, 40 86, 26 74 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+                                    <polygon points="33,54 51,51 48,63 35,62" fill="rgba(215, 63, 9, 0.15)" stroke="#d73f09" stroke-width="3.5"/>
+                                    <polygon points="87,54 69,51 72,63 85,62" fill="rgba(215, 63, 9, 0.15)" stroke="#d73f09" stroke-width="3.5"/>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>المافيا</h3>
+                                <span>غموض وكشف الأدوار</span>
+                            </div>
+                        </a>
+
+                        <!-- 4. لعبة الحروف -->
+                        <a href="https://risha.sa/apps/HROF-GAME/" class="tile-card playable" data-game-name="لعبة الحروف">
+                            <div class="tile-head">
+                                <span class="tile-badge live">متاحة</span>
+                                <span class="tile-players">2-10</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <rect x="12" y="12" width="76" height="76" rx="10" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.25"/>
+                                    <text x="35" y="45" fill="currentColor" font-size="22" font-family="Cairo" transform="rotate(-12 35 45)">أ</text>
+                                    <text x="66" y="42" fill="currentColor" font-size="18" font-family="Cairo" transform="rotate(15 66 42)" opacity="0.75">ب</text>
+                                    <text x="50" y="68" fill="#d73f09" font-size="26" font-family="Cairo" font-weight="bold">ج</text>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>لعبة الحروف</h3>
+                                <span>سرعة بديهة ومعلومات</span>
+                            </div>
+                        </a>
+
+                        <!-- 5. المشنقة -->
+                        <a href="https://risha.sa/apps/mishnaqa/" class="tile-card playable" data-game-name="المشنقة">
+                            <div class="tile-head">
+                                <span class="tile-badge live">متاحة</span>
+                                <span class="tile-players">1-6</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(14, 14) scale(0.72)">
+                                        <path d="M20 90 H80 M50 90 V20 M50 20 H70 V35" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                        <circle cx="70" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="4.5"/>
+                                        <path d="M70 53 V75 M60 60 L70 55 L80 60 M65 85 L70 75 L75 85" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>المشنقة</h3>
+                                <span>تخمين الكلمة بذكاء</span>
+                            </div>
+                        </a>
+
+                        <!-- 6. المحتال -->
+                        <a href="https://risha.sa/apps/imposter/" class="tile-card playable" data-game-name="المحتال">
+                            <div class="tile-head">
+                                <span class="tile-badge live">متاحة</span>
+                                <span class="tile-players">3-12</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(14, 18) scale(0.72)">
+                                        <path d="M20 45 H80 L70 25 H30 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+                                        <path d="M10 45 H90" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                        <circle cx="35" cy="70" r="12" fill="none" stroke="currentColor" stroke-width="4.5"/>
+                                        <circle cx="65" cy="70" r="12" fill="none" stroke="currentColor" stroke-width="4.5"/>
+                                        <path d="M47 70 H53" fill="none" stroke="currentColor" stroke-width="4.5"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>المحتال</h3>
+                                <span>جوال واحد • كشف الدخيل</span>
+                            </div>
+                        </a>
+
+                        <!-- 7. كلمتاك -->
+                        <a href="https://risha.sa/apps/KalimaTac_N/" class="tile-card playable" data-game-name="كلمتاك">
+                            <div class="tile-head">
+                                <span class="tile-badge live">متاحة</span>
+                                <span class="tile-players">2-4</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(14, 14) scale(0.72)">
+                                        <line x1="35" y1="10" x2="35" y2="90" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                        <line x1="65" y1="10" x2="65" y2="90" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                        <line x1="10" y1="35" x2="90" y2="35" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                        <line x1="10" y1="65" x2="90" y2="65" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                        <text x="22" y="58" fill="#d73f09" font-size="22" font-family="Cairo" text-anchor="middle" font-weight="bold">ك</text>
+                                        <text x="50" y="58" fill="currentColor" font-size="22" font-family="Cairo" text-anchor="middle">ل</text>
+                                        <text x="78" y="58" fill="currentColor" font-size="22" font-family="Cairo" text-anchor="middle">م</text>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>كلمتاك</h3>
+                                <span>تكتيك وربط الكلمات</span>
+                            </div>
+                        </a>
+
+                        <!-- 8. سوالف (مقفلة) -->
+                        <div class="tile-card locked">
+                            <div class="tile-head">
+                                <span class="tile-badge soon">قريباً</span>
+                                <span class="tile-lock-icon">🔒</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
+                                        <path d="M20 50 A30 30 0 0 1 80 50 A30 30 0 0 1 50 80 L20 80 Z" stroke="currentColor" stroke-width="4.5" fill="none"/>
+                                        <circle cx="35" cy="50" r="3.5" fill="currentColor"/>
+                                        <circle cx="50" cy="50" r="3.5" fill="currentColor"/>
+                                        <circle cx="65" cy="50" r="3.5" fill="currentColor"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>سوالف</h3>
+                                <span>جلسات ونقاشات</span>
+                            </div>
                         </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
-                                    <rect x="25" y="20" width="50" height="60" rx="6" stroke="currentColor" stroke-width="4.5" fill="none"/>
-                                    <line x1="35" y1="35" x2="65" y2="35" stroke="currentColor" stroke-width="4.5"/>
-                                    <rect x="35" y="50" width="10" height="10" fill="currentColor"/>
-                                    <rect x="55" y="50" width="10" height="10" fill="currentColor"/>
-                                    <rect x="35" y="65" width="10" height="10" fill="currentColor"/>
-                                    <rect x="55" y="65" width="10" height="10" fill="currentColor"/>
-                                </g>
-                            </svg>
+
+                        <!-- 9. حسبتاك (مقفلة) -->
+                        <div class="tile-card locked">
+                            <div class="tile-head">
+                                <span class="tile-badge soon">قريباً</span>
+                                <span class="tile-lock-icon">🔒</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
+                                        <rect x="25" y="20" width="50" height="60" rx="6" stroke="currentColor" stroke-width="4.5" fill="none"/>
+                                        <line x1="35" y1="35" x2="65" y2="35" stroke="currentColor" stroke-width="4.5"/>
+                                        <rect x="35" y="50" width="10" height="10" fill="currentColor"/>
+                                        <rect x="55" y="50" width="10" height="10" fill="currentColor"/>
+                                        <rect x="35" y="65" width="10" height="10" fill="currentColor"/>
+                                        <rect x="55" y="65" width="10" height="10" fill="currentColor"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>حسبتاك</h3>
+                                <span>تحدي الأرقام السريع</span>
+                            </div>
                         </div>
-                        <div class="tile-body">
-                            <h3>حسبتاك</h3>
-                            <span>تحدي الأرقام السريع</span>
+
+                        <!-- 10. تيك تاك ألتميت (مقفلة - الرابط المحفوظ: https://risha.sa/apps/tictak_ultimate/ ) -->
+                        <div class="tile-card locked">
+                            <div class="tile-head">
+                                <span class="tile-badge soon">قريباً</span>
+                                <span class="tile-lock-icon">🔒</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
+                                        <line x1="38" y1="18" x2="38" y2="82" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                        <line x1="62" y1="18" x2="62" y2="82" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                        <line x1="18" y1="38" x2="82" y2="38" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                        <line x1="18" y1="62" x2="82" y2="62" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                        <path d="M22 22 L32 32 M32 22 L22 32" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                                        <circle cx="50" cy="50" r="6" fill="none" stroke="currentColor" stroke-width="4"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>تيك تاك ألتميت</h3>
+                                <span>استراتيجية متقدمة</span>
+                            </div>
                         </div>
                     </div>
-
-                    <!-- 7. تيك تاك ألتميت (مقفلة - الرابط المحفوظ: https://risha.sa/apps/tictak_ultimate/ ) -->
-                    <div class="tile-card locked" data-category="party">
-                        <div class="tile-head">
-                            <span class="tile-badge soon">قريباً</span>
-                            <span class="tile-lock-icon">🔒</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
-                                    <line x1="38" y1="18" x2="38" y2="82" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                                    <line x1="62" y1="18" x2="62" y2="82" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                                    <line x1="18" y1="38" x2="82" y2="38" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                                    <line x1="18" y1="62" x2="82" y2="62" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                                    <path d="M22 22 L32 32 M32 22 L22 32" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-                                    <circle cx="50" cy="50" r="6" fill="none" stroke="currentColor" stroke-width="4"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>تيك تاك ألتميت</h3>
-                            <span>استراتيجية متقدمة</span>
-                        </div>
-                    </div>
-
-                    <!-- 8. كاسر الطوب (مقفلة - الرابط المحفوظ: https://risha.sa/apps/Neon-Brick-Breaker/ ) -->
-                    <div class="tile-card locked arcade-tint" data-category="arcade">
-                        <div class="tile-head">
-                            <span class="tile-badge arcade">آركيد</span>
-                            <span class="tile-lock-icon">🔒</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
-                                    <rect x="18" y="22" width="28" height="10" rx="2" stroke="currentColor" stroke-width="4" fill="none"/>
-                                    <rect x="54" y="22" width="28" height="10" rx="2" stroke="currentColor" stroke-width="4" fill="none"/>
-                                    <rect x="28" y="38" width="44" height="10" rx="2" stroke="currentColor" stroke-width="4" fill="none"/>
-                                    <circle cx="50" cy="60" r="5" fill="currentColor"/>
-                                    <rect x="30" y="76" width="40" height="7" rx="3.5" stroke="currentColor" stroke-width="4" fill="none"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>كاسر الطوب</h3>
-                            <span>قريباً • تحدي فردي</span>
-                        </div>
-                    </div>
-
-                    <!-- 9. متاهة الثعبان (مقفلة - الرابط المحفوظ: https://risha.sa/apps/Retro-LCD-Snake-Mazes/ ) -->
-                    <div class="tile-card locked arcade-tint" data-category="arcade">
-                        <div class="tile-head">
-                            <span class="tile-badge arcade">آركيد</span>
-                            <span class="tile-lock-icon">🔒</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
-                                    <rect x="20" y="20" width="60" height="60" rx="6" stroke="currentColor" stroke-width="4" fill="none"/>
-                                    <path d="M32 65 H50 V48 H66 V34" stroke="currentColor" stroke-width="5" stroke-linecap="square" fill="none"/>
-                                    <circle cx="66" cy="34" r="4" fill="currentColor"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>متاهة الثعبان</h3>
-                            <span>قريباً • مسارات كلاسيك</span>
-                        </div>
-                    </div>
-
-                    <!-- 10. ذاكرة الأشكال (مقفلة - الرابط المحفوظ: https://risha.sa/apps/Minimalist-Geometric-Memory/ ) -->
-                    <div class="tile-card locked arcade-tint" data-category="arcade">
-                        <div class="tile-head">
-                            <span class="tile-badge arcade">آركيد</span>
-                            <span class="tile-lock-icon">🔒</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
-                                    <rect x="22" y="22" width="24" height="24" rx="4" stroke="currentColor" stroke-width="4" fill="none"/>
-                                    <circle cx="66" cy="34" r="12" stroke="currentColor" stroke-width="4" fill="none"/>
-                                    <polygon points="34,54 46,76 22,76" stroke="currentColor" stroke-width="4" fill="none"/>
-                                    <rect x="54" y="54" width="24" height="24" rx="4" stroke="currentColor" stroke-width="4" fill="none"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>ذاكرة الأشكال</h3>
-                            <span>قريباً • تركيز بصري</span>
-                        </div>
-                    </div>
-
-                    <!-- 11. المدافع الفضائي (مقفلة - الرابط المحفوظ: https://risha.sa/apps/Vector-Space-Defender/ ) -->
-                    <div class="tile-card locked arcade-tint" data-category="arcade">
-                        <div class="tile-head">
-                            <span class="tile-badge arcade">آركيد</span>
-                            <span class="tile-lock-icon">🔒</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
-                                    <polygon points="50,24 74,74 50,62 26,74" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" fill="none"/>
-                                    <line x1="50" y1="12" x2="50" y2="18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>المدافع الفضائي</h3>
-                            <span>قريباً • أكشن وتصويب</span>
-                        </div>
-                    </div>
-
-                    <!-- 12. تطور الثعبان (مقفلة - الرابط المحفوظ: https://risha.sa/apps/risha-snake-evolution/ ) -->
-                    <div class="tile-card locked arcade-tint" data-category="arcade">
-                        <div class="tile-head">
-                            <span class="tile-badge arcade">آركيد</span>
-                            <span class="tile-lock-icon">🔒</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
-                                    <path d="M24 68 C24 50, 52 58, 52 44 C52 30, 74 34, 74 24" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-                                    <circle cx="74" cy="24" r="4.5" fill="currentColor"/>
-                                    <circle cx="32" cy="30" r="3" fill="currentColor"/>
-                                    <circle cx="68" cy="64" r="3" fill="currentColor"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>تطور الثعبان</h3>
-                            <span>قريباً • تحديات متجددة</span>
-                        </div>
-                    </div>
-
-                    <!-- 13. سرداب الكنز (مقفلة - الرابط المحفوظ: https://risha.sa/apps/treasure-crypt/ ) -->
-                    <div class="tile-card locked arcade-tint" data-category="arcade">
-                        <div class="tile-head">
-                            <span class="tile-badge arcade">آركيد</span>
-                            <span class="tile-lock-icon">🔒</span>
-                        </div>
-                        <div class="tile-icon">
-                            <svg viewBox="0 0 100 100">
-                                <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
-                                    <polygon points="50,20 78,42 50,80 22,42" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" fill="none"/>
-                                    <line x1="22" y1="42" x2="78" y2="42" stroke="currentColor" stroke-width="4"/>
-                                    <polyline points="38,20 50,42 62,20" stroke="currentColor" stroke-width="3.5" fill="none"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="tile-body">
-                            <h3>سرداب الكنز</h3>
-                            <span>قريباً • مغامرة وألغاز</span>
-                        </div>
-                    </div>
-
                 </div>
+
+                <!-- القسم الفرعي الثاني: ألعاب الآركيد (صفّان 3 × 2 = 6 بطاقات) -->
+                <div class="matrix-group" data-group="arcade">
+                    <div class="group-mini-header">
+                        <span class="group-title">ألعاب الآركيد</span>
+                        <span class="group-line"></span>
+                    </div>
+
+                    <div class="grid-arcade-3x2">
+                        <!-- 1. كاسر الطوب (مقفلة - الرابط المحفوظ: https://risha.sa/apps/Neon-Brick-Breaker/ ) -->
+                        <div class="tile-card locked arcade-tile">
+                            <div class="tile-head">
+                                <span class="tile-badge soon">قريباً</span>
+                                <span class="tile-lock-icon">🔒</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
+                                        <rect x="18" y="22" width="28" height="10" rx="2" stroke="currentColor" stroke-width="4" fill="none"/>
+                                        <rect x="54" y="22" width="28" height="10" rx="2" stroke="currentColor" stroke-width="4" fill="none"/>
+                                        <rect x="28" y="38" width="44" height="10" rx="2" stroke="currentColor" stroke-width="4" fill="none"/>
+                                        <circle cx="50" cy="60" r="5" fill="currentColor"/>
+                                        <rect x="30" y="76" width="40" height="7" rx="3.5" stroke="currentColor" stroke-width="4" fill="none"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>كاسر الطوب</h3>
+                                <span>إيقاع سريع ومستويات</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. متاهة الثعبان (مقفلة - الرابط المحفوظ: https://risha.sa/apps/Retro-LCD-Snake-Mazes/ ) -->
+                        <div class="tile-card locked arcade-tile">
+                            <div class="tile-head">
+                                <span class="tile-badge soon">قريباً</span>
+                                <span class="tile-lock-icon">🔒</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
+                                        <rect x="20" y="20" width="60" height="60" rx="6" stroke="currentColor" stroke-width="4" fill="none"/>
+                                        <path d="M32 65 H50 V48 H66 V34" stroke="currentColor" stroke-width="5" stroke-linecap="square" fill="none"/>
+                                        <circle cx="66" cy="34" r="4" fill="currentColor"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>متاهة الثعبان</h3>
+                                <span>مسارات كلاسيكية</span>
+                            </div>
+                        </div>
+
+                        <!-- 3. ذاكرة الأشكال (مقفلة - الرابط المحفوظ: https://risha.sa/apps/Minimalist-Geometric-Memory/ ) -->
+                        <div class="tile-card locked arcade-tile">
+                            <div class="tile-head">
+                                <span class="tile-badge soon">قريباً</span>
+                                <span class="tile-lock-icon">🔒</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
+                                        <rect x="22" y="22" width="24" height="24" rx="4" stroke="currentColor" stroke-width="4" fill="none"/>
+                                        <circle cx="66" cy="34" r="12" stroke="currentColor" stroke-width="4" fill="none"/>
+                                        <polygon points="34,54 46,76 22,76" stroke="currentColor" stroke-width="4" fill="none"/>
+                                        <rect x="54" y="54" width="24" height="24" rx="4" stroke="currentColor" stroke-width="4" fill="none"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>ذاكرة الأشكال</h3>
+                                <span>تركيز بصري وسرعة</span>
+                            </div>
+                        </div>
+
+                        <!-- 4. المدافع الفضائي (مقفلة - الرابط المحفوظ: https://risha.sa/apps/Vector-Space-Defender/ ) -->
+                        <div class="tile-card locked arcade-tile">
+                            <div class="tile-head">
+                                <span class="tile-badge soon">قريباً</span>
+                                <span class="tile-lock-icon">🔒</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
+                                        <polygon points="50,24 74,74 50,62 26,74" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" fill="none"/>
+                                        <line x1="50" y1="12" x2="50" y2="18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>المدافع الفضائي</h3>
+                                <span>مناورات وتصويب دقيق</span>
+                            </div>
+                        </div>
+
+                        <!-- 5. تطور الثعبان (مقفلة - الرابط المحفوظ: https://risha.sa/apps/risha-snake-evolution/ ) -->
+                        <div class="tile-card locked arcade-tile">
+                            <div class="tile-head">
+                                <span class="tile-badge soon">قريباً</span>
+                                <span class="tile-lock-icon">🔒</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
+                                        <path d="M24 68 C24 50, 52 58, 52 44 C52 30, 74 34, 74 24" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                                        <circle cx="74" cy="24" r="4.5" fill="currentColor"/>
+                                        <circle cx="32" cy="30" r="3" fill="currentColor"/>
+                                        <circle cx="68" cy="64" r="3" fill="currentColor"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>تطور الثعبان</h3>
+                                <span>أسلوب حديث ومتجدد</span>
+                            </div>
+                        </div>
+
+                        <!-- 6. سرداب الكنز (مقفلة - الرابط المحفوظ: https://risha.sa/apps/treasure-crypt/ ) -->
+                        <div class="tile-card locked arcade-tile">
+                            <div class="tile-head">
+                                <span class="tile-badge soon">قريباً</span>
+                                <span class="tile-lock-icon">🔒</span>
+                            </div>
+                            <div class="tile-icon">
+                                <svg viewBox="0 0 100 100">
+                                    <g transform="translate(50, 50) scale(0.8) translate(-50, -50)">
+                                        <polygon points="50,20 78,42 50,80 22,42" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" fill="none"/>
+                                        <line x1="22" y1="42" x2="78" y2="42" stroke="currentColor" stroke-width="4"/>
+                                        <polyline points="38,20 50,42 62,20" stroke="currentColor" stroke-width="3.5" fill="none"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="tile-body">
+                                <h3>سرداب الكنز</h3>
+                                <span>اكتشاف وحل الألغاز</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </section>
 
         </main>
 
-        <!-- ================= 3. شريط الحالة السفلي المدمج ================= -->
+        <!-- ================= 3. شريط الحالة السفلي المتنفس ================= -->
         <footer class="cockpit-footer">
             <div class="footer-bottom">
                 <div class="trust-area">
@@ -481,11 +581,13 @@
                 </div>
 
                 <div class="footer-mid-links">
-                    <button type="button" onclick="openModal('suggest')" class="idea-inline-btn">💡 عندك فكرة لعبة؟ نبرمجها لك مجاناً</button>
+                    <a href="#" onclick="openModal('privacy'); return false;">سياسة الخصوصية</a>
                     <span class="sep">•</span>
-                    <a href="#" onclick="openModal('privacy'); return false;">الخصوصية</a>
                     <a href="#" onclick="openModal('orders'); return false;">طلبات مخصصة</a>
-                    <a href="#" onclick="openModal('terms'); return false;">الحقوق</a>
+                    <span class="sep">•</span>
+                    <a href="#" onclick="openModal('terms'); return false;">سياسة الاستخدام والحقوق</a>
+                    <span class="sep">•</span>
+                    <a href="mailto:support@risha.sa">support@risha.sa</a>
                 </div>
 
                 <div class="footer-right-cluster">
@@ -537,11 +639,11 @@
             <span class="close" onclick="closeModal()">×</span>
             <h3>طلبات مخصصة وتعاون</h3>
             <div class="modal-body-text">
-                <strong>نصنع الفرق معاً:</strong> نحن في ريشه نفتح آفاق التعاون لتطوير أفكاركم وتحويلها إلى تجارب رقمية تفاعلية تتجاوز التوقعات.
+                <strong>نصنع الفرق معاً:</strong> نحن في ريشة نفتح آفاق التعاون لتطوير أفكاركم وتحويلها إلى تجارب رقمية تفاعلية تتجاوز التوقعات.
                 <br><br>
                 <strong>قنوات التواصل المباشر:</strong>
-                <a href="https://api.whatsapp.com/send/?phone=966511591952&text=مرحباً ريشه، أود الاستفسار عن طلب مخصص" target="_blank" rel="noopener" class="modal-contact-link">• المحادثة المباشرة عبر <strong>الواتساب</strong></a>
-                <a href="mailto:support@risha.sa?subject=طلب مخصص - ريشه للألعاب" class="modal-contact-link">• المراسلة عبر <strong>البريد الإلكتروني</strong></a>
+                <a href="https://api.whatsapp.com/send/?phone=966511591952&text=مرحباً ريشة، أود الاستفسار عن طلب مخصص" target="_blank" rel="noopener" class="modal-contact-link">• المحادثة المباشرة عبر <strong>الواتساب</strong></a>
+                <a href="mailto:support@risha.sa?subject=طلب مخصص - ريشة للألعاب" class="modal-contact-link">• المراسلة عبر <strong>البريد الإلكتروني</strong></a>
             </div>
         </div>
     </div>
