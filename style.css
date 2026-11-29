@@ -2,32 +2,33 @@
     /* الألوان الرسمية المطابقة لهوية متجر risha.sa */
     --primary-color: #3a0021;                  /* باذنجاني ملكي للعناوين والأيقونات */
     --primary-deep: #240014;                   /* باذنجاني ليلي لشريط الرأس */
-    --primary-footer: #18000d;                 /* باذنجاني داكن للتذييل */
+    --primary-footer: #18000d;                 /* باذنجاني داكن لشريط الحالة السفلي */
     --accent-color: #d73f09;                   /* برتقالي كهرماني للأزرار ونقاط التركيز */
     --accent-hover: #b83305;                   /* درجة التفاعل عند التحويم */
     --accent-soft: #fff2ec;                    /* خلفية برتقالية ناعمة */
     --accent-peach: #ffb094;                   /* برتقالي دافئ فاتح على الخلفيات الداكنة */
 
     /* درجات الخلفيات والأسطح المشرقة */
-    --bg-ivory: #fdfbf7;                       /* عاجي دافئ أساسي مريح للعين */
+    --bg-ivory: #fdfbf7;                       /* عاجي دافئ أساسي */
     --bg-sand: #f6f1ea;                        /* رملي دافئ للبطاقات الثانوية */
-    --bg-lilac: #e8ccf8;                       /* بنفسجي باستيل للكسر اللوني */
+    --bg-lilac: #e8ccf8;                       /* بنفسجي باستيل لجناح المصفوفة */
     --surface-white: #ffffff;                  /* أبيض صافي للبطاقات */
 
     /* درجات النصوص والتباين */
-    --text-primary: #1c161a;                   /* فحمي بلمسة باذنجانية */
-    --text-secondary: #5c5258;                 /* رمادي دافئ للنصوص الوصفية */
-    --text-on-dark: #fdfbf7;                   /* عاجي دافئ فوق الخلفيات الداكنة */
-    --text-muted-dark: #cbbec6;                /* نص ثانوي هادئ فوق الخلفيات الداكنة */
+    --text-primary: #1c161a;
+    --text-secondary: #5c5258;
+    --text-on-dark: #fdfbf7;
+    --text-muted-dark: #cbbec6;
 
     /* الحدود الهندسية */
     --border-light: #e6dfd7;
     --border-strong: #d4c9be;
     --border-dark: rgba(253, 251, 247, 0.14);
 
-    --radius-card: 18px;
-    --radius-control: 12px;
-    --transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    --radius-card: 16px;
+    --radius-tile: 14px;
+    --radius-control: 10px;
+    --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
@@ -36,55 +37,40 @@ body {
     background-color: var(--bg-ivory);
     color: var(--text-primary);
     min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-}
-
-/* شبكة إحداثيات هندسية خفيفة جداً على الخلفية العاجية */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background-image:
-        radial-gradient(circle at 12% 10%, rgba(215, 63, 9, 0.07), transparent 40%),
-        radial-gradient(circle at 88% 22%, rgba(58, 0, 33, 0.05), transparent 45%),
-        linear-gradient(rgba(58, 0, 33, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(58, 0, 33, 0.035) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
 }
 
 /* --- شاشة التحميل السريعة --- */
 #loader {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    position: fixed; inset: 0;
     background: var(--primary-deep); z-index: 9999;
     display: flex; justify-content: center; align-items: center;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.35s ease;
 }
-.feather-draw { width: 90px; height: 90px; }
-.draw-rect { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 0.8s forwards; stroke: var(--text-on-dark); }
-.draw-path { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw 0.8s 0.2s forwards; stroke: var(--accent-color); }
+.feather-draw { width: 84px; height: 84px; }
+.draw-rect { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 0.7s forwards; stroke: var(--text-on-dark); }
+.draw-path { stroke-dasharray: 200; stroke-dashoffset: 200; animation: draw 0.7s 0.15s forwards; stroke: var(--accent-color); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
-/* ================= رأس الصفحة الداكن الأنيق ================= */
-.console-header {
-    position: sticky;
-    top: 12px;
-    z-index: 100;
-    width: 92%;
-    max-width: 1200px;
-    margin: 12px auto 0;
-    background: rgba(36, 0, 20, 0.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--border-dark);
-    border-radius: 16px;
-    padding: 12px 22px;
-    box-shadow: 0 12px 28px rgba(36, 0, 20, 0.18);
+/* ================= هيكل الشاشة الواحدة (Desktop 100vh) ================= */
+.cockpit-shell {
+    height: 100vh;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-image:
+        linear-gradient(rgba(58, 0, 33, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(58, 0, 33, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
 }
 
-.header-inner {
+/* ================= 1. شريط القيادة العلوي ================= */
+.cockpit-header {
+    height: 60px;
+    flex-shrink: 0;
+    background: var(--primary-deep);
+    border-bottom: 1px solid var(--border-dark);
+    padding: 0 28px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -94,39 +80,37 @@ body::before {
 .brand-cluster {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
 }
 
 .logo-area {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     text-decoration: none;
 }
-.site-logo { width: 34px; height: auto; object-fit: contain; }
-.logo-text { font-size: 1.35rem; font-weight: 800; color: var(--text-on-dark); }
+.site-logo { width: 32px; height: auto; object-fit: contain; }
+.logo-text { font-size: 1.25rem; font-weight: 800; color: var(--text-on-dark); }
 .logo-text span { color: var(--accent-peach); font-size: 0.78em; font-weight: 600; }
 
-/* شارة عدد الألعاب المتاحة */
 .live-status-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     background: rgba(253, 251, 247, 0.08);
     border: 1px solid var(--border-dark);
-    padding: 5px 13px;
+    padding: 4px 12px;
     border-radius: 9999px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--text-muted-dark);
 }
 #availableGamesCount {
     color: var(--text-on-dark);
     font-weight: 800;
-    font-variant-numeric: tabular-nums;
 }
 .pulse-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background-color: #2ecc71;
     box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.75);
@@ -134,16 +118,43 @@ body::before {
 }
 @keyframes liveDotPulse {
     0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.75); }
-    70% { box-shadow: 0 0 0 7px rgba(46, 204, 113, 0); }
+    70% { box-shadow: 0 0 0 6px rgba(46, 204, 113, 0); }
     100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
 }
 
-.top-nav { display: flex; align-items: center; gap: 10px; }
+/* أزرار الفلترة الفورية */
+.filter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(253, 251, 247, 0.07);
+    border: 1px solid var(--border-dark);
+    padding: 4px;
+    border-radius: 9999px;
+}
+.filter-tab {
+    background: transparent;
+    border: none;
+    color: var(--text-muted-dark);
+    padding: 4px 14px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.filter-tab:hover { color: var(--text-on-dark); }
+.filter-tab.active {
+    background: var(--accent-color);
+    color: var(--text-on-dark);
+}
+
+.top-nav { display: flex; align-items: center; gap: 8px; }
 .nav-btn {
     text-decoration: none;
-    padding: 8px 18px;
+    padding: 6px 15px;
     border-radius: var(--radius-control);
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
     transition: var(--transition);
@@ -152,104 +163,98 @@ body::before {
 .ghost-btn {
     background: rgba(253, 251, 247, 0.09);
     color: var(--accent-peach);
-    border: 1px solid rgba(255, 176, 148, 0.28);
+    border: 1px solid rgba(255, 176, 148, 0.25);
 }
 .ghost-btn:hover { background: rgba(255, 176, 148, 0.16); color: var(--text-on-dark); }
-
 .outline {
     border: 1px solid var(--border-dark);
     color: var(--text-muted-dark);
     background: transparent;
 }
 .outline:hover { border-color: var(--text-on-dark); color: var(--text-on-dark); }
-
 .filled {
     background: var(--accent-color);
     color: var(--text-on-dark);
 }
-.filled:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.filled:hover { background: var(--accent-hover); }
 
 .pulse-btn { animation: pulse-animation 2.2s infinite; }
 @keyframes pulse-animation {
     0% { box-shadow: 0 0 0 0 rgba(215, 63, 9, 0.55); }
-    70% { box-shadow: 0 0 0 9px rgba(215, 63, 9, 0); }
+    70% { box-shadow: 0 0 0 8px rgba(215, 63, 9, 0); }
     100% { box-shadow: 0 0 0 0 rgba(215, 63, 9, 0); }
 }
 
-/* ================= الهيرو ومنصة الإطلاق (عاجي دافئ مشرق) ================= */
-.launchpad-section {
-    width: 92%;
-    max-width: 1200px;
-    margin: 26px auto 52px;
+/* ================= 2. قلب المنصة المقسّم هندسياً ================= */
+.cockpit-workspace {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 18px;
 }
 
-.launchpad-grid {
-    display: grid;
-    grid-template-columns: 1.65fr 1fr;
-    gap: 22px;
-    align-items: stretch;
+/* --- الجناح الأيمن: مسرح الإطلاق + الباقة + الروليت --- */
+.command-wing {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
 }
 
 .featured-stage {
+    flex: 1;
+    min-height: 0;
     background: var(--surface-white);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-card);
-    padding: 32px 36px;
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 14px 34px rgba(58, 0, 33, 0.06);
+    box-shadow: 0 8px 24px rgba(58, 0, 33, 0.05);
+    transition: var(--transition);
 }
-
-.featured-stage::after {
-    content: "";
-    position: absolute;
-    top: -40px;
-    left: -40px;
-    width: 220px;
-    height: 220px;
-    background: radial-gradient(circle, rgba(215, 63, 9, 0.08), transparent 70%);
-    pointer-events: none;
+.featured-stage.roulette-highlight {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(215, 63, 9, 0.4), 0 12px 28px rgba(215, 63, 9, 0.22);
 }
 
 .stage-top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 22px;
-    position: relative;
-    z-index: 2;
+    gap: 8px;
 }
-
 .stage-badge {
     background: var(--accent-soft);
     border: 1px solid rgba(215, 63, 9, 0.22);
     color: var(--accent-color);
-    padding: 4px 14px;
+    padding: 3px 10px;
     border-radius: 9999px;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 800;
 }
 
 .stage-switcher {
     display: flex;
-    gap: 6px;
+    gap: 4px;
     background: var(--bg-sand);
-    padding: 4px;
+    padding: 3px;
     border-radius: 9999px;
     border: 1px solid var(--border-light);
 }
-
 .switch-pill {
     background: transparent;
     border: none;
     color: var(--text-secondary);
-    padding: 5px 14px;
+    padding: 3px 11px;
     border-radius: 9999px;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 700;
     cursor: pointer;
     transition: var(--transition);
@@ -261,690 +266,416 @@ body::before {
 
 .stage-item {
     display: none;
-    align-items: center;
+    flex-direction: column;
     justify-content: space-between;
-    gap: 24px;
-    animation: stageFade 0.35s ease;
-    position: relative;
-    z-index: 2;
+    gap: 10px;
+    flex: 1;
+    padding-top: 8px;
+    animation: stageFade 0.3s ease;
 }
 .stage-item.active { display: flex; }
 
 @keyframes stageFade {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-.stage-text { max-width: 470px; }
-.stage-text h1 {
-    font-size: 2.7rem;
-    font-weight: 900;
-    line-height: 1.15;
-    margin-bottom: 10px;
-    color: var(--primary-color);
-}
-.stage-text p {
-    color: var(--text-secondary);
-    font-size: 0.98rem;
-    line-height: 1.65;
-    margin-bottom: 20px;
-}
-
-.stage-meta {
+.stage-head-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 24px;
+    align-items: center;
+    gap: 14px;
 }
-.stage-meta span {
+.stage-art {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    background: var(--bg-sand);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.art-svg { width: 48px; height: 48px; }
+
+/* تنسيق أيقونة السداسيات وأيقونة قناع المافيا الهندسي */
+.hex-art polygon, .mask-art path, .mask-art polygon, .mask-art line {
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.hex-art .hex-1, .mask-art .mask-eye {
+    stroke: var(--accent-color);
+}
+.mask-art .mask-eye {
+    fill: rgba(215, 63, 9, 0.14);
+}
+.hex-art text { fill: var(--primary-color); font-size: 16px; font-weight: 800; font-family: Arial, sans-serif; }
+
+.stage-title-block h1 {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    line-height: 1.15;
+    margin-bottom: 4px;
+}
+.stage-meta-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
     background: var(--bg-ivory);
     border: 1px solid var(--border-light);
-    padding: 5px 12px;
-    border-radius: 8px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text-primary);
+    padding: 2px 9px;
+    border-radius: 6px;
+}
+
+.stage-item p {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
 }
 
 .primary-launch-btn {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
     background: var(--accent-color);
     color: var(--text-on-dark);
     text-decoration: none;
-    padding: 13px 28px;
-    border-radius: 9999px;
+    padding: 10px 18px;
+    border-radius: var(--radius-control);
     font-weight: 800;
-    font-size: 0.96rem;
+    font-size: 0.9rem;
     transition: var(--transition);
-    box-shadow: 0 10px 22px rgba(215, 63, 9, 0.25);
+    box-shadow: 0 8px 18px rgba(215, 63, 9, 0.22);
 }
-.primary-launch-btn svg { width: 18px; fill: currentColor; transform: scaleX(-1); }
+.primary-launch-btn svg { width: 16px; fill: currentColor; transform: scaleX(-1); }
 .primary-launch-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
-.stage-art {
-    flex-shrink: 0;
-    width: 150px;
-    height: 150px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg-sand);
-    border: 1px solid var(--border-light);
-    border-radius: 24px;
-}
-.art-svg { width: 102px; height: 102px; }
-.hex-art polygon, .mafia-art path, .mafia-art line {
-    fill: none;
-    stroke: var(--primary-color);
-    stroke-width: 3.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-.hex-art .hex-1 { stroke: var(--accent-color); }
-.hex-art text { fill: var(--primary-color); font-size: 16px; font-weight: 800; font-family: Arial, sans-serif; }
-
-/* العمود الجانبي في منصة الإطلاق */
-.side-dock {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
+/* بطاقة بكج التجمعات المدمجة */
 .vip-bundle-card {
-    flex: 1;
     background: var(--bg-sand);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-card);
-    padding: 24px 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    padding: 15px 18px;
 }
-
-.vip-header {
+.vip-top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
+    align-items: flex-start;
+    margin-bottom: 6px;
 }
 .vip-tag {
+    display: block;
     color: var(--accent-color);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 800;
+}
+.vip-bundle-card h2 {
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: var(--primary-color);
 }
 .vip-count {
     background: var(--surface-white);
     color: var(--primary-color);
     border: 1px solid var(--border-light);
-    padding: 2px 10px;
+    padding: 2px 9px;
     border-radius: 9999px;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 800;
 }
-
-.vip-bundle-card h2 {
-    font-size: 1.5rem;
-    font-weight: 900;
-    color: var(--primary-color);
-    margin-bottom: 6px;
-}
 .vip-bundle-card p {
+    font-size: 0.8rem;
     color: var(--text-secondary);
-    font-size: 0.88rem;
-    line-height: 1.55;
-    margin-bottom: 18px;
+    line-height: 1.45;
+    margin-bottom: 11px;
 }
-
 .vip-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 7px;
     width: 100%;
-    padding: 11px 18px;
+    padding: 9px 14px;
     border-radius: var(--radius-control);
     background: var(--primary-color);
     color: var(--text-on-dark);
     text-decoration: none;
     font-weight: 800;
-    font-size: 0.9rem;
+    font-size: 0.84rem;
     transition: var(--transition);
 }
-.vip-btn svg { width: 17px; fill: currentColor; transform: scaleX(-1); }
-.vip-btn:hover { background: var(--accent-color); transform: translateY(-2px); }
+.vip-btn svg { width: 15px; fill: currentColor; transform: scaleX(-1); }
+.vip-btn:hover { background: var(--accent-color); }
 
-/* بطاقة الروليت الذكي */
+/* بطاقة الروليت الذكي المدمجة */
 .roulette-card {
     background: var(--accent-soft);
     border: 1px solid rgba(215, 63, 9, 0.25);
     border-radius: var(--radius-card);
-    padding: 18px 22px;
+    padding: 12px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 10px;
 }
 .roulette-info h3 {
-    font-size: 1rem;
+    font-size: 0.92rem;
     font-weight: 800;
     color: var(--primary-color);
-    margin-bottom: 3px;
 }
 .roulette-info p {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: var(--text-secondary);
 }
 .roulette-trigger {
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     background: var(--accent-color);
     color: var(--text-on-dark);
     border: none;
-    padding: 10px 16px;
+    padding: 8px 13px;
     border-radius: var(--radius-control);
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     cursor: pointer;
     transition: var(--transition);
 }
-.roulette-trigger svg { width: 18px; fill: currentColor; }
+.roulette-trigger svg { width: 16px; fill: currentColor; }
 .roulette-trigger:hover { background: var(--accent-hover); transform: scale(1.03); }
 
-/* ================= القسم الأول: ألعاب التجمعات (كسر لوني بالبنفسجي الباستيل) ================= */
-.lilac-band {
-    background-color: var(--bg-lilac);
-    padding: 66px 0 76px;
-    border-top: 1px solid rgba(58, 0, 33, 0.1);
-    border-bottom: 1px solid rgba(58, 0, 33, 0.1);
-}
-
-.arena-section {
-    width: 92%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
-    margin-bottom: 28px;
-}
-.section-kicker {
-    display: inline-block;
-    color: var(--accent-color);
-    font-size: 0.82rem;
-    font-weight: 800;
-    margin-bottom: 4px;
-}
-.section-header h2 {
-    font-size: 1.75rem;
-    font-weight: 900;
-    color: var(--primary-color);
-}
-.section-pill-note {
-    background: rgba(255, 255, 255, 0.65);
+/* --- الجناح الأيسر: المصفوفة الهندسية لـ 13 لعبة --- */
+.matrix-wing {
+    background: var(--bg-lilac);
     border: 1px solid rgba(58, 0, 33, 0.12);
-    color: var(--primary-color);
-    padding: 6px 14px;
-    border-radius: 9999px;
-    font-size: 0.82rem;
-    font-weight: 700;
+    border-radius: 20px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
-.bento-grid {
+.matrix-grid {
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-auto-rows: 1fr;
+    gap: 11px;
+    min-height: 0;
 }
 
-/* البطاقتان الرئيسيتان تأخذان عرض عمودين */
-.featured-card {
-    grid-column: span 2;
-    display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    align-items: center;
-}
-
-.game-card {
+.tile-card {
     background: var(--surface-white);
-    border: 1px solid rgba(58, 0, 33, 0.12);
-    border-radius: var(--radius-card);
+    border: 1px solid rgba(58, 0, 33, 0.1);
+    border-radius: var(--radius-tile);
+    padding: 10px 12px;
     text-decoration: none;
     color: var(--text-primary);
-    position: relative;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 10px 26px rgba(58, 0, 33, 0.07);
+    position: relative;
+    overflow: hidden;
     transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
     --mouse-x: 50%;
     --mouse-y: 50%;
 }
 
-/* طبقة إضاءة كهرمانية تتبع حركة المؤشر */
-.game-card.playable::before {
+.tile-card.hidden-by-filter {
+    display: none;
+}
+
+/* إضاءة المؤشر التفاعلية على البطاقات المتاحة */
+.tile-card.playable::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(300px circle at var(--mouse-x) var(--mouse-y), rgba(215, 63, 9, 0.12), transparent 65%);
+    background: radial-gradient(220px circle at var(--mouse-x) var(--mouse-y), rgba(215, 63, 9, 0.14), transparent 65%);
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.25s ease;
     pointer-events: none;
-    z-index: 1;
 }
-.game-card.playable:hover::before { opacity: 1; }
+.tile-card.playable:hover::before { opacity: 1; }
 
-.game-card.playable:hover {
-    transform: translateY(-5px);
+.tile-card.playable:hover {
+    transform: translateY(-3px);
     border-color: var(--accent-color);
-    box-shadow: 0 18px 34px rgba(58, 0, 33, 0.14);
+    box-shadow: 0 10px 22px rgba(58, 0, 33, 0.13);
 }
 
-/* حالة التمييز أثناء عمل الروليت الذكي */
-.game-card.roulette-highlight {
+.tile-card.roulette-highlight {
     border-color: var(--accent-color) !important;
-    box-shadow: 0 0 0 3px rgba(215, 63, 9, 0.45), 0 18px 36px rgba(215, 63, 9, 0.28) !important;
-    transform: translateY(-6px) scale(1.02);
-}
-
-.card-top-badges {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    right: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.mode-badge {
-    background: var(--bg-sand);
-    border: 1px solid var(--border-light);
-    color: var(--text-secondary);
-    padding: 3px 10px;
-    border-radius: 9999px;
-    font-size: 0.74rem;
-    font-weight: 700;
-}
-
-.status-badge {
-    padding: 3px 10px;
-    border-radius: 9999px;
-    font-size: 0.72rem;
-    font-weight: 800;
-}
-.status-badge.live {
-    background: var(--accent-soft);
-    color: var(--accent-color);
-    border: 1px solid rgba(215, 63, 9, 0.25);
-}
-.status-badge.soon {
-    background: var(--bg-sand);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-light);
-}
-
-.card-visual {
-    height: 170px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-top: 20px;
-    position: relative;
+    box-shadow: 0 0 0 3px rgba(215, 63, 9, 0.5), 0 12px 26px rgba(215, 63, 9, 0.3) !important;
+    transform: scale(1.03);
     z-index: 2;
 }
-.featured-card .card-visual {
-    height: 100%;
-    min-height: 205px;
-    background: radial-gradient(circle at center, rgba(215, 63, 9, 0.06), transparent 70%);
-}
 
-.card-visual svg {
-    width: 68px;
-    height: 68px;
-    color: var(--primary-color);
-    transition: transform 0.35s ease, color 0.35s ease;
-}
-.featured-card .card-visual svg { width: 84px; height: 84px; }
-
-.game-card.playable:hover .anim-svg {
-    transform: scale(1.1) rotate(-3deg);
-    color: var(--accent-color);
-}
-
-.card-info {
-    padding: 18px 20px 20px;
-    background: var(--bg-ivory);
-    border-top: 1px solid var(--border-light);
-    position: relative;
-    z-index: 2;
-}
-.featured-card .card-info {
-    height: 100%;
-    background: var(--surface-white);
-    border-top: none;
-    border-right: 1px solid var(--border-light);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 46px 24px 22px;
-}
-
-.card-info h3 {
-    font-size: 1.16rem;
-    font-weight: 800;
-    color: var(--primary-color);
-    margin-bottom: 5px;
-}
-.featured-card .card-info h3 { font-size: 1.42rem; }
-
-.card-desc {
-    font-size: 0.84rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin-bottom: 14px;
-}
-
-.card-footer-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 10px;
-    border-top: 1px solid var(--border-light);
-}
-.players-tag {
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-    font-weight: 600;
-}
-.play-arrow {
-    font-size: 0.84rem;
-    font-weight: 800;
-    color: var(--accent-color);
-    transition: transform 0.25s ease;
-}
-.game-card.playable:hover .play-arrow { transform: translateX(-4px); }
-
-/* بطاقات الألعاب المقفلة في ساحة التجمعات */
-.game-card.locked {
-    background: rgba(255, 255, 255, 0.75);
-    cursor: default;
-}
-.dim svg { opacity: 0.35; color: var(--text-secondary); }
-.lock-overlay {
-    position: absolute;
-    bottom: 16px;
-    left: 16px;
-    width: 28px;
-    height: 28px;
-    background: var(--bg-sand);
-    border: 1px solid var(--border-light);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 3;
-}
-.lock-overlay svg { width: 14px; fill: var(--text-secondary); }
-
-/* ================= القسم الثاني: ألعاب الآركيد والتحدي الفردي (عاجي دافئ) ================= */
-.arcade-warm-band {
-    padding: 70px 0 20px;
-}
-
-.arcade-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.arcade-card {
-    background: var(--surface-white);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-card);
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 8px 22px rgba(58, 0, 33, 0.04);
-    transition: transform var(--transition);
-}
-.arcade-card:hover { transform: translateY(-3px); }
-
-.arcade-top {
+.tile-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
-.arcade-tag {
-    background: var(--accent-soft);
-    color: var(--accent-color);
-    border: 1px solid rgba(215, 63, 9, 0.2);
-    padding: 3px 10px;
+.tile-badge {
+    padding: 2px 8px;
     border-radius: 9999px;
-    font-size: 0.74rem;
+    font-size: 0.68rem;
     font-weight: 800;
 }
-.arcade-lock {
-    background: var(--bg-sand);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-light);
-    padding: 3px 10px;
-    border-radius: 9999px;
-    font-size: 0.74rem;
-    font-weight: 700;
-}
-
-.arcade-visual {
-    height: 115px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 8px 0;
-}
-.arcade-visual svg {
-    width: 60px;
-    height: 60px;
-    color: var(--primary-color);
-    opacity: 0.45;
-}
-
-.arcade-info h3 {
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: var(--primary-color);
-    margin-bottom: 4px;
-}
-.arcade-info p {
-    font-size: 0.84rem;
-    color: var(--text-secondary);
-}
-
-/* ================= محطة أفكار اللاعبين (بطاقة مشرقة دافئة) ================= */
-.idea-station-section {
-    width: 92%;
-    max-width: 1200px;
-    margin: 56px auto 0;
-}
-
-.idea-station-card {
+.tile-badge.live {
     background: var(--accent-soft);
-    border: 1px solid rgba(215, 63, 9, 0.28);
-    border-radius: 22px;
-    padding: 34px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 28px;
-}
-
-.idea-badge {
-    display: inline-block;
-    background: var(--surface-white);
     color: var(--accent-color);
     border: 1px solid rgba(215, 63, 9, 0.22);
-    padding: 4px 12px;
-    border-radius: 9999px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    margin-bottom: 10px;
 }
-.idea-content h2 {
-    font-size: 1.65rem;
-    font-weight: 900;
-    margin-bottom: 8px;
-    color: var(--primary-color);
-}
-.idea-content p {
+.tile-badge.soon {
+    background: var(--bg-sand);
     color: var(--text-secondary);
-    font-size: 0.95rem;
-    max-width: 600px;
-    line-height: 1.65;
+}
+.tile-badge.arcade {
+    background: #eef3ff;
+    color: #385199;
 }
 
-.idea-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-}
-.idea-primary-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--accent-color);
-    color: var(--text-on-dark);
-    border: none;
-    padding: 14px 28px;
-    border-radius: 9999px;
-    font-size: 0.95rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: var(--transition);
-    box-shadow: 0 8px 20px rgba(215, 63, 9, 0.22);
-}
-.idea-primary-btn svg { width: 18px; fill: currentColor; transform: scaleX(-1); }
-.idea-primary-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
-
-.idea-direct-mail {
-    color: var(--primary-color);
-    font-size: 0.84rem;
-    text-decoration: none;
+.tile-players {
+    font-size: 0.68rem;
     font-weight: 700;
+    color: var(--text-secondary);
 }
-.idea-direct-mail:hover { color: var(--accent-color); text-decoration: underline; }
+.tile-lock-icon {
+    font-size: 0.72rem;
+    opacity: 0.55;
+}
 
-/* ================= التذييل الداكن المتوازن ================= */
-.console-footer {
+.tile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 0;
+}
+.tile-icon svg {
+    width: 44px;
+    height: 44px;
+    color: var(--primary-color);
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+.tile-card.playable:hover .tile-icon svg {
+    transform: scale(1.12);
+    color: var(--accent-color);
+}
+
+.tile-body h3 {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    line-height: 1.2;
+}
+.tile-body span {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* البطاقات المقفلة داخل المصفوفة */
+.tile-card.locked {
+    background: rgba(255, 255, 255, 0.68);
+    cursor: default;
+}
+.tile-card.locked .tile-icon svg {
+    opacity: 0.36;
+    color: var(--text-secondary);
+}
+.tile-card.locked.arcade-tint {
+    background: rgba(253, 251, 247, 0.82);
+}
+
+/* ================= 3. شريط الحالة السفلي المدمج ================= */
+.cockpit-footer {
+    height: 44px;
+    flex-shrink: 0;
     background: var(--primary-footer);
     border-top: 1px solid var(--border-dark);
-    margin-top: 70px;
-    padding: 46px 0 28px;
-    color: var(--text-on-dark);
-}
-
-.footer-dock {
-    width: 92%;
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-}
-
-.footer-brand-block {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-.footer-logo-row {
+    padding: 0 28px;
     display: flex;
     align-items: center;
-    gap: 10px;
 }
-.footer-logo-row img { width: 30px; }
-.footer-logo-row strong { font-size: 1.2rem; color: var(--text-on-dark); }
-.footer-brand-block p {
-    color: var(--text-muted-dark);
-    font-size: 0.88rem;
-    max-width: 520px;
-}
-
-.social-icons { display: flex; gap: 12px; }
-.social-icons a svg {
-    width: 18px;
-    fill: var(--text-on-dark);
-    border: 1px solid var(--border-dark);
-    padding: 7px;
-    border-radius: 50%;
-    box-sizing: content-box;
-    transition: var(--transition);
-}
-.social-icons a:hover svg { border-color: var(--accent-color); fill: var(--accent-peach); transform: translateY(-2px); }
-
-.footer-links-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-    padding: 18px 0;
-    border-top: 1px solid var(--border-dark);
-    border-bottom: 1px solid var(--border-dark);
-}
-.footer-links-row a {
-    color: var(--text-muted-dark);
-    text-decoration: none;
-    font-size: 0.88rem;
-    transition: 0.25s;
-}
-.footer-links-row a:hover { color: var(--accent-peach); }
 
 .footer-bottom {
+    width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
     gap: 16px;
 }
+
 .sbc-link {
     color: var(--text-muted-dark);
     text-decoration: none;
-    font-size: 0.86rem;
+    font-size: 0.78rem;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    transition: 0.25s;
+    gap: 6px;
+    transition: 0.2s;
 }
 .sbc-link:hover { color: var(--text-on-dark); }
-.sbc-link svg { width: 18px; color: var(--accent-peach); }
+.sbc-link svg { width: 16px; color: var(--accent-peach); }
 
-.payment-icons { display: flex; gap: 8px; }
-.pay-icon {
-    background: rgba(253, 251, 247, 0.08);
-    color: var(--text-on-dark);
-    border: 1px solid var(--border-dark);
-    padding: 3px 10px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 700;
+.footer-mid-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.78rem;
 }
+.idea-inline-btn {
+    background: rgba(215, 63, 9, 0.2);
+    border: 1px solid rgba(255, 176, 148, 0.3);
+    color: var(--accent-peach);
+    padding: 3px 11px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.idea-inline-btn:hover { background: var(--accent-color); color: var(--text-on-dark); }
+.footer-mid-links .sep { color: rgba(253, 251, 247, 0.25); }
+.footer-mid-links a {
+    color: var(--text-muted-dark);
+    text-decoration: none;
+    transition: 0.2s;
+}
+.footer-mid-links a:hover { color: var(--text-on-dark); }
 
-.copyrights { color: rgba(203, 190, 198, 0.65); font-size: 0.82rem; }
+.footer-right-cluster {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.social-mini { display: flex; gap: 8px; }
+.social-mini a svg {
+    width: 14px;
+    fill: var(--text-muted-dark);
+    transition: 0.2s;
+}
+.social-mini a:hover svg { fill: var(--accent-peach); }
+.copyrights {
+    color: rgba(203, 190, 198, 0.6);
+    font-size: 0.75rem;
+}
 
 /* ================= النوافذ المنبثقة (Modals) ================= */
 .modal {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    position: fixed; inset: 0;
     background: rgba(18, 0, 10, 0.72); backdrop-filter: blur(6px); z-index: 2000;
     display: none; justify-content: center; align-items: center;
     padding: 16px;
@@ -952,41 +683,40 @@ body::before {
 .modal-box {
     background: var(--surface-white);
     color: var(--text-primary);
-    padding: 34px;
+    padding: 30px;
     border-radius: var(--radius-card);
     width: 100%;
-    max-width: 500px;
+    max-width: 480px;
     position: relative;
     border: 1px solid var(--border-light);
     box-shadow: 0 24px 60px rgba(24, 0, 13, 0.35);
 }
-.modal-box h3 { color: var(--primary-color); font-size: 1.35rem; margin-bottom: 10px; }
-.modal-sub { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; margin-bottom: 18px; }
-.modal-body-text { color: var(--text-secondary); line-height: 1.8; font-size: 0.92rem; }
+.modal-box h3 { color: var(--primary-color); font-size: 1.28rem; margin-bottom: 8px; }
+.modal-sub { color: var(--text-secondary); font-size: 0.86rem; line-height: 1.6; margin-bottom: 16px; }
+.modal-body-text { color: var(--text-secondary); line-height: 1.75; font-size: 0.9rem; }
 .modal-body-text strong { color: var(--primary-color); }
 .modal-contact-link {
     color: var(--accent-color);
     text-decoration: none;
     display: block;
-    margin-top: 12px;
+    margin-top: 10px;
     font-weight: 700;
 }
 .close {
-    position: absolute; top: 16px; left: 18px;
-    color: var(--text-secondary); cursor: pointer; font-size: 1.6rem; line-height: 1;
+    position: absolute; top: 14px; left: 16px;
+    color: var(--text-secondary); cursor: pointer; font-size: 1.5rem; line-height: 1;
 }
 .close:hover { color: var(--accent-color); }
 
-/* نموذج اقتراح لعبة */
-.suggest-form { display: flex; flex-direction: column; gap: 12px; }
+.suggest-form { display: flex; flex-direction: column; gap: 10px; }
 .suggest-form input, .suggest-form textarea {
     width: 100%;
     background: var(--bg-ivory);
     border: 1px solid var(--border-strong);
     border-radius: 10px;
-    padding: 12px 14px;
+    padding: 11px 13px;
     color: var(--text-primary);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     outline: none;
 }
 .suggest-form input:focus, .suggest-form textarea:focus { border-color: var(--accent-color); }
@@ -994,35 +724,56 @@ body::before {
     background: var(--accent-color);
     color: var(--text-on-dark);
     border: none;
-    padding: 12px;
+    padding: 11px;
     border-radius: 10px;
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     cursor: pointer;
     transition: 0.25s;
 }
 .idea-submit-btn:hover { background: var(--accent-hover); }
 
-/* ================= التجاوب مع الشاشات الصغيرة ================= */
-@media (max-width: 992px) {
-    .launchpad-grid { grid-template-columns: 1fr; }
-    .bento-grid { grid-template-columns: repeat(2, 1fr); }
-    .arcade-grid { grid-template-columns: repeat(2, 1fr); }
+/* ================= التجاوب مع الشاشات المتوسطة والجوال ================= */
+@media (max-width: 1100px) {
+    .cockpit-shell {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+    .cockpit-workspace {
+        grid-template-columns: 1fr;
+    }
+    .matrix-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: minmax(135px, auto);
+    }
+    .cockpit-footer {
+        height: auto;
+        padding: 16px 20px;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
 }
 
 @media (max-width: 680px) {
-    .console-header { padding: 12px 14px; }
-    .live-status-pill { display: none; }
-    .top-nav .outline { display: none; }
-    .featured-stage { padding: 24px 20px; }
-    .stage-item { flex-direction: column; text-align: center; }
-    .stage-meta, .stage-actions { justify-content: center; }
-    .stage-text h1 { font-size: 2.1rem; }
-    .stage-art { width: 115px; height: 115px; }
-    .bento-grid { grid-template-columns: 1fr; }
-    .featured-card { grid-column: span 1; grid-template-columns: 1fr; }
-    .featured-card .card-info { border-right: none; border-top: 1px solid var(--border-light); padding: 18px 20px 20px; }
-    .arcade-grid { grid-template-columns: 1fr; }
-    .idea-station-card { flex-direction: column; text-align: center; padding: 28px 22px; }
-    .footer-bottom { flex-direction: column; text-align: center; }
+    .cockpit-header {
+        height: auto;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+    }
+    .live-status-pill, .top-nav .outline { display: none; }
+    .filter-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+    .matrix-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-mid-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
