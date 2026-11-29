@@ -11,35 +11,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 850);
     }
 
-    // 2. تحديث عداد الألعاب الجاهزة تلقائياً (ألعاب المسرح العلوي + البطاقات المفتوحة)
-    const stageItems = document.querySelectorAll('.stage-item');
+    // 2. تحديث عداد الألعاب الجاهزة تلقائياً بناءً على البطاقات المفتوحة (.playable)
     const playableTiles = document.querySelectorAll('.tile-card.playable');
     const availableCountEl = document.getElementById('availableGamesCount');
 
     if (availableCountEl) {
-        availableCountEl.textContent = stageItems.length + playableTiles.length;
+        availableCountEl.textContent = playableTiles.length;
     }
 
-    // 3. الفلترة الفورية لبطاقات المصفوفة داخل الشاشة الواحدة
+    // 3. الفلترة الفورية للمجموعات (الكل / التجمعات / الآركيد)
     const filterTabs = document.querySelectorAll('.filter-tab');
-    const allTiles = document.querySelectorAll('.tile-card');
+    const matrixGroups = document.querySelectorAll('.matrix-group');
 
     window.filterGames = function(category) {
         filterTabs.forEach(tab => {
             tab.classList.toggle('active', tab.dataset.filter === category);
         });
 
-        allTiles.forEach(tile => {
-            if (category === 'all' || tile.dataset.category === category) {
-                tile.classList.remove('hidden-by-filter');
+        matrixGroups.forEach(group => {
+            if (category === 'all' || group.dataset.group === category) {
+                group.classList.remove('hidden-by-filter');
             } else {
-                tile.classList.add('hidden-by-filter');
+                group.classList.add('hidden-by-filter');
             }
         });
     };
 
-    // 4. مبدّل مسرح الإطلاق في الجناح الأيمن (آي زي كفيز / المافيا)
+    // 4. مبدّل مسرح المختارات في الجناح الأيمن (البكج + آي زي كفيز + المافيا)
     const switchPills = document.querySelectorAll('.switch-pill');
+    const stageItems = document.querySelectorAll('.stage-item');
     let currentStage = 0;
     let stageTimer;
 
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function startStageTimer() {
-        stageTimer = setInterval(nextFeatured, 6000);
+        stageTimer = setInterval(nextFeatured, 5500);
     }
 
     function resetStageTimer() {
@@ -76,8 +76,9 @@ document.addEventListener('DOMContentLoaded', () => {
         startStageTimer();
     }
 
-    // 5. إضاءة تتبع حركة المؤشر على بطاقات المصفوفة المتاحة
-    playableTiles.forEach(tile => {
+    // 5. إضاءة تتبع حركة المؤشر على البطاقات المتاحة وبطاقة البكج
+    const interactiveTiles = document.querySelectorAll('.tile-card.playable, .tile-card.bundle-tile');
+    interactiveTiles.forEach(tile => {
         tile.addEventListener('mousemove', (e) => {
             const rect = tile.getBoundingClientRect();
             const x = e.clientX - rect.left;
@@ -87,29 +88,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 6. الروليت الذكي الشامل (يشمل ألعاب المسرح العلوي + ألعاب المصفوفة المفتوحة)
+    // 6. الروليت الذكي لاختيار لعبة عشوائية من الألعاب المتاحة (6 ألعاب)
     let isRouletteRunning = false;
 
     window.pickRandomGame = function() {
-        const featuredStageBox = document.querySelector('.featured-stage');
-        const pool = [
-            ...Array.from(stageItems).map((item, idx) => ({
-                type: 'stage',
-                index: idx,
-                name: item.getAttribute('data-game-name') || 'تحدي مميز',
-                el: featuredStageBox
-            })),
-            ...Array.from(playableTiles).map(tile => ({
-                type: 'tile',
-                name: tile.getAttribute('data-game-name') || 'تحدي ريشه',
-                el: tile
-            }))
-        ];
-
-        if (isRouletteRunning || pool.length === 0) return;
+        if (isRouletteRunning || playableTiles.length === 0) return;
         isRouletteRunning = true;
 
-        // إعادة الفلتر إلى "الكل" لضمان ظهور البطاقة المختارة
+        // التأكد من إظهار قسم التجمعات عند تشغيل الروليت
         window.filterGames('all');
 
         const btn = document.getElementById('rouletteBtn');
@@ -117,33 +103,26 @@ document.addEventListener('DOMContentLoaded', () => {
         if (btn) btn.disabled = true;
         if (statusText) statusText.textContent = 'جاري اختيار التحدي المناسب...';
 
-        const clearHighlights = () => {
-            if (featuredStageBox) featuredStageBox.classList.remove('roulette-highlight');
-            playableTiles.forEach(t => t.classList.remove('roulette-highlight'));
-        };
-
-        clearHighlights();
+        playableTiles.forEach(t => t.classList.remove('roulette-highlight'));
 
         const totalSteps = 16;
-        const winningIndex = Math.floor(Math.random() * pool.length);
+        const winningIndex = Math.floor(Math.random() * playableTiles.length);
         let step = 0;
         let currentIndex = 0;
 
         function runStep() {
-            clearHighlights();
+            playableTiles.forEach(t => t.classList.remove('roulette-highlight'));
 
             if (step === totalSteps) {
-                const winner = pool[winningIndex];
-                if (winner.type === 'stage') {
-                    window.switchFeatured(winner.index);
-                }
-                if (winner.el) {
-                    winner.el.classList.add('roulette-highlight');
-                    winner.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                }
+                const chosenTile = playableTiles[winningIndex];
+                chosenTile.classList.add('roulette-highlight');
+
+                const gameName = chosenTile.getAttribute('data-game-name') || 'تحدي ريشة';
                 if (statusText) {
-                    statusText.textContent = `الاختيار لكم: ${winner.name}!`;
+                    statusText.textContent = `الاختيار لكم: ${gameName}!`;
                 }
+
+                chosenTile.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
                 setTimeout(() => {
                     isRouletteRunning = false;
@@ -152,15 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const current = pool[currentIndex];
-            if (current.type === 'stage') {
-                window.switchFeatured(current.index);
-            }
-            if (current.el) {
-                current.el.classList.add('roulette-highlight');
-            }
-
-            currentIndex = (currentIndex + 1) % pool.length;
+            playableTiles[currentIndex].classList.add('roulette-highlight');
+            currentIndex = (currentIndex + 1) % playableTiles.length;
             step++;
 
             const delay = step > 11 ? 175 + (step - 11) * 40 : 90;
@@ -185,10 +157,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const subject = encodeURIComponent(`اقتراح لعبة جديدة: ${title || 'فكرة من لاعب'}`);
         const body = encodeURIComponent(
-            `مرحباً فريق ريشه،\n\n` +
+            `مرحباً فريق ريشة،\n\n` +
             `اسم اللعبة المقترحة: ${title || 'غير محدد'}\n` +
             `فكرة اللعبة وطريقة اللعب:\n${details || '—'}\n\n` +
-            `مرسل عبر بوابة ألعاب ريشه (risha.games)`
+            `مرسل عبر بوابة ألعاب ريشة (risha.games)`
         );
 
         window.location.href = `mailto:contact@risha.sa?subject=${subject}&body=${body}`;
