@@ -11,42 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 900);
     }
 
-    // 2. عداد اللاعبين المتفاعلين الذكي (يتكيف مع أوقات الذروة ويتغير تدريجياً)
-    const playersCountEl = document.getElementById('livePlayersCount');
-    if (playersCountEl) {
-        const getBaselineRange = () => {
-            const now = new Date();
-            const hour = now.getHours();
-            const day = now.getDay(); // 4 = الخميس، 5 = الجمعة، 6 = السبت
-            const isWeekend = (day === 4 || day === 5 || day === 6);
-
-            // أوقات الذروة المسائية (من 8 مساءً إلى 2 فجراً)
-            if (hour >= 20 || hour <= 2) {
-                return isWeekend ? { min: 135, max: 225 } : { min: 85, max: 165 };
-            }
-            // فترة العصر وبداية المساء (من 4 عصراً إلى 8 مساءً)
-            if (hour >= 16 && hour < 20) {
-                return { min: 42, max: 84 };
-            }
-            // أوقات الصباح والظهيرة الهادئة
-            return { min: 14, max: 38 };
-        };
-
-        let range = getBaselineRange();
-        let currentPlayers = Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
-        playersCountEl.textContent = currentPlayers;
-
-        setInterval(() => {
-            range = getBaselineRange();
-            const stepOptions = [-2, -1, 1, 1, 2, 3];
-            const delta = stepOptions[Math.floor(Math.random() * stepOptions.length)];
-            currentPlayers += delta;
-
-            if (currentPlayers < range.min) currentPlayers = range.min + Math.floor(Math.random() * 4);
-            if (currentPlayers > range.max) currentPlayers = range.max - Math.floor(Math.random() * 4);
-
-            playersCountEl.textContent = currentPlayers;
-        }, 4800);
+    // 2. تحديث عداد الألعاب الجاهزة تلقائياً بناءً على البطاقات المفتوحة في الصفحة
+    const availableCountEl = document.getElementById('availableGamesCount');
+    const playableCards = document.querySelectorAll('.game-card.playable, .arcade-card.playable');
+    if (availableCountEl) {
+        availableCountEl.textContent = playableCards.length;
     }
 
     // 3. مبدّل مسرح التحديات في منصة الإطلاق (Launchpad Switcher)
@@ -89,7 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 4. إضاءة تتبع حركة المؤشر على بطاقات الألعاب المتاحة
-    const playableCards = document.querySelectorAll('.game-card.playable');
     playableCards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
@@ -112,7 +80,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (btn) btn.disabled = true;
         if (statusText) statusText.textContent = 'جاري اختيار التحدي المناسب...';
 
-        // إزالة أي تمييز سابق
         playableCards.forEach(c => c.classList.remove('roulette-highlight'));
 
         const totalSteps = 16;
@@ -145,7 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
             currentIndex = (currentIndex + 1) % playableCards.length;
             step++;
 
-            // تباطؤ تدريجي في الخطوات الأخيرة لزيادة التشويق
             const delay = step > 11 ? 180 + (step - 11) * 45 : 95;
             setTimeout(runStep, delay);
         }
